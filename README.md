@@ -121,3 +121,7 @@ Les images de cette page viennent de l'app elle-même :
 ```bash
 swift build && .build/debug/Quadriage --snapshots images
 ```
+
+## Licence
+
+[MIT](LICENSE) : vous pouvez utiliser, modifier et redistribuer Quadriage, en conservant la mention de l'auteur.
