@@ -12,7 +12,7 @@ enum Snapshots {
         // Un quadrillage avec des cases fusionnées en tête, pour montrer l'éditeur. Les réglages sont remis ensuite.
         let saved = AppModel.shared.quadrillages
         let shown = Quadrillage.templates
-        AppModel.shared.quadrillages = [shown[5], shown[0], shown[1], shown[3], shown[6]]
+        AppModel.shared.quadrillages = [shown[5]] + Quadrillage.defaults.dropLast()
         defer { AppModel.shared.quadrillages = saved }
         for (suffix, name) in [("clair", NSAppearance.Name.aqua), ("sombre", .darkAqua)] {
             let appearance = NSAppearance(named: name)
@@ -63,8 +63,8 @@ private final class SceneView: NSView {
 
         drawWindow(CGRect(x: 40, y: 250, width: 470, height: 380), dark: dark)
 
-        let layout = PaletteLayout(quadrillages: [Quadrillage.templates[0], Quadrillage.templates[1], Quadrillage.templates[5]],
-                                   area: CGRect(origin: .zero, size: Self.size), thumbnailWidth: 170, position: .top, pointer: .zero)
+        let layout = PaletteLayout(quadrillages: Quadrillage.defaults,
+                                   area: CGRect(origin: .zero, size: Self.size), thumbnailWidth: 118, position: .top, pointer: .zero)
         // Zone haut droite du quadrillage « Quarts ».
         let quarter = layout.items[1].zones[1]
         let target = CGRect(x: bounds.midX, y: 0, width: bounds.width / 2, height: bounds.height / 2).insetBy(dx: 5, dy: 5)

@@ -218,11 +218,19 @@ public struct Quadrillage: Codable, Identifiable, Equatable, Sendable {
 
     // MARK: Modèles
 
-    /// Les deux quadrillages présents au premier lancement.
-    public static var defaults: [Quadrillage] { [halves, quarters] }
+    /// Les quadrillages présents au premier lancement.
+    public static var defaults: [Quadrillage] { [halves, quarters, twoThirds, sixCells, wideCenter, full, mainAndStack] }
 
     public static var halves: Quadrillage { Quadrillage(name: "Moitiés", columnCount: 2, rowCount: 1) }
     public static var quarters: Quadrillage { Quadrillage(name: "Quarts", columnCount: 2, rowCount: 2) }
+    public static var twoThirds: Quadrillage { Quadrillage(name: "Deux tiers, un tiers", columns: [2, 1], rows: [1]) }
+    public static var sixCells: Quadrillage { Quadrillage(name: "Six cases", columnCount: 3, rowCount: 2) }
+    public static var wideCenter: Quadrillage { Quadrillage(name: "Centre large", columns: [1, 2, 1], rows: [1]) }
+    public static var full: Quadrillage { Quadrillage(name: "Plein écran", columnCount: 1, rowCount: 1) }
+    public static var mainAndStack: Quadrillage {
+        Quadrillage(name: "Principale et deux empilées", columns: [2, 1], rows: [1, 1],
+                    merging: [CellSpan(column: 0, row: 0, rowSpan: 2)])
+    }
 
     public static var templates: [Quadrillage] {
         [
@@ -230,12 +238,11 @@ public struct Quadrillage: Codable, Identifiable, Equatable, Sendable {
             quarters,
             Quadrillage(name: "Haut et bas", columnCount: 1, rowCount: 2),
             Quadrillage(name: "Tiers", columnCount: 3, rowCount: 1),
-            Quadrillage(name: "Deux tiers, un tiers", columns: [2, 1], rows: [1]),
-            Quadrillage(name: "Principale et deux empilées", columns: [2, 1], rows: [1, 1],
-                        merging: [CellSpan(column: 0, row: 0, rowSpan: 2)]),
-            Quadrillage(name: "Centre large", columns: [1, 2, 1], rows: [1]),
-            Quadrillage(name: "Six cases", columnCount: 3, rowCount: 2),
-            Quadrillage(name: "Plein écran", columnCount: 1, rowCount: 1),
+            twoThirds,
+            mainAndStack,
+            wideCenter,
+            sixCells,
+            full,
         ]
     }
 }

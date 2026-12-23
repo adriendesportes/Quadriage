@@ -6,8 +6,10 @@ import Testing
 let area = CGRect(x: 0, y: 0, width: 1600, height: 1000)
 
 @Suite struct QuadrillageTests {
-    @Test func defaultsAreHalvesAndQuarters() {
-        #expect(Quadrillage.defaults.map(\.zones.count) == [2, 4])
+    @Test func defaultsAreValidAndDistinct() {
+        #expect(Quadrillage.defaults.map(\.zones.count) == [2, 4, 2, 6, 3, 1, 3])
+        #expect(Quadrillage.defaults.allSatisfy { $0.isValid && $0.isEnabled })
+        #expect(Set(Quadrillage.defaults.map(\.name)).count == Quadrillage.defaults.count)
     }
 
     @Test func templatesAreValid() {

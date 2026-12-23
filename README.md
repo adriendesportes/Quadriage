@@ -21,7 +21,7 @@ Déplacez une fenêtre : vos quadrillages apparaissent en miniature. Survolez un
 
 ## Ce que fait Quadriage
 
-- **Des zones à votre mesure.** Deux quadrillages au départ, moitiés et quarts. Ajoutez-en autant que vous voulez.
+- **Des zones à votre mesure.** Sept quadrillages dès le départ : moitiés, quarts, deux tiers, six cases, centre large… Modifiez-les et ajoutez-en autant que vous voulez.
 - **Tout ranger d'un coup.** Les fenêtres de l'écran se répartissent en mosaïque ou dans le quadrillage de votre choix.
 - **Des dispositions enregistrées.** Retenez la place de toutes vos fenêtres et rappelez-la en un clic. Les apps fermées sont rouvertes.
 - **Tout au clavier.** Un raccourci affiche les zones, une touche place la fenêtre active.
